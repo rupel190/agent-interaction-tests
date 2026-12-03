@@ -1,4 +1,4 @@
-# Claude Interaction Tests
+# Agent Interaction Tests
 
 **Tests for whether your AI agent actually recalls what your documentation knows.**
 
@@ -90,8 +90,8 @@ those rather than from a blank page.
 ## Install
 
 ```bash
-git clone https://github.com/rupel190/claude-interaction-tests ~/src/claude-interaction-tests
-ln -s ~/src/claude-interaction-tests ~/.claude/skills/interaction-tests
+git clone https://github.com/rupel190/agent-interaction-tests ~/src/agent-interaction-tests
+ln -s ~/src/agent-interaction-tests ~/.claude/skills/interaction-tests
 ```
 
 Then ask Claude Code to *"run interaction tests on this project's docs"*, *"restructure CLAUDE.md
