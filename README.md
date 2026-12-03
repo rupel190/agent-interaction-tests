@@ -10,6 +10,9 @@
 Not tests of your code. Tests of the *interaction* between an agent and the context structure you
 built for it — the `CLAUDE.md`, the `docs/`, the rules, the memory, the docstrings.
 
+Why it exists, in one post: [Claude is human too — how to organize CLAUDE.md so agents
+remember](https://rupel.xyz/writing/organize-claude).
+
 ---
 
 ## The problem
