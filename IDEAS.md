@@ -952,3 +952,32 @@ not follow it. Elsewhere the fact appeared only incidentally, in two findings se
 **What to try:** a handoff restates every carried-over OPEN or STATE item rather than inheriting it by reference; or
 the pointer says "follow each *still holds* back". Better still, a standing state of a deliverable ("shelved since
 <date>") belongs on the deliverable's own index row and authority doc, dated — it outlives any number of handoffs.
+
+## Cost next to recall: a tie on recall can hide a 2.5× difference in effort
+
+*Raised 2026-12-09, from someone else's measurement: [Claude Code timed with and without a codebase
+map](https://www.reddit.com/r/ClaudeCode/comments/1yfy3hn/) (48 sessions, two repos, graded against a
+key built from the TypeScript language service).*
+
+Their result has a shape this method cannot see. Both arms named every expected item, and on
+questions about how code connects ("what breaks if this changes") the map arm still answered in
+13.6 s instead of 33.4 s. On name lookups it lost: the map was a hop that grep did not need. The
+scorecard here counts recall, precision, predictions and yield, with no cost line, so two index
+layouts that tie on recall read as equal even when one sends every probe through three extra files
+first.
+
+The measurement already exists: `assets/probe_extract.py` records turns and tool calls per probe
+under its harness facts, and nothing reads them.
+
+**What to try.**
+1. Put turns and tool calls to the answer beside each probe's verdict, and compare them between the
+   two tested states of a before/after round. Within a probe only, never across probes: § *Second
+   execution* already caught a cost comparison that lined up tasks of different lengths.
+2. Split that comparison by probe kind. Their map won the connection questions and lost the
+   lookups, and an index row is a hop too. The candidate: a row pays on *was this decided?* and
+   costs on *where is X?*.
+
+Their other lesson, a grader bug that produced false misses until they dropped the accuracy claim,
+adds nothing here: the extractor never scores, and its flags are candidates for a human.
+
+⬜ Untested in this method. Observed once, in another tool's run.
