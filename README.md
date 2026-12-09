@@ -32,8 +32,8 @@ single-source your numbers.
 **But does it work?**
 
 That question has no answer today. You cannot unit-test whether a paragraph *fires*. You cannot
-grep for "did the agent recognise this had already been decided". Every existing tool checks
-whether documentation is **correct**; none checks whether it is **reached**.
+grep for "did the agent recognise this had already been decided". Existing tools check whether
+documentation is **correct**, at most whether it **loads**; none checks whether it is **reached**.
 
 ## The claim
 
@@ -135,3 +135,12 @@ directions and is listed for context, not as a source.
 - **Documentation grading.** Anthropic's `claude-md-management` plugin grades `CLAUDE.md` files
   against a rubric and edits them. That is authoring; this is verification. Note one conflict: its
   conciseness criterion would delete the inline verdicts that law 1 depends on.
+- **Static loading checks.** [agentcop](https://github.com/ancker1/agentcop) lints the files that
+  steer coding agents (`CLAUDE.md`, `AGENTS.md`, skills, rules, MCP config) against what each tool
+  actually accepts: a misspelled frontmatter key, a rule written in another tool's syntax, an
+  `AGENTS.md` that a `CLAUDE.md` above it keeps from loading. Each of those means the instruction
+  never reaches the agent at all. That is the mechanical half of *reached*; interaction tests are the
+  behavioural half: the file loaded, but does a fresh agent pull it when it matters? Lint first, it
+  is cheap; probe after. One of its finds, rules that loaded on every request because they used
+  Cursor's `globs:` where Claude Code reads `paths:`, is a static cause of the cost measured in
+  `IDEAS.md` § *An always-loaded INSTRUCTION with no trigger fires everywhere*.
